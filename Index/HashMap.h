@@ -5,9 +5,6 @@ class HashMap
 {
 private:
 
-	Node** table;
-	int capacity;
-	int count;
 
 	struct Node
 	{
@@ -21,6 +18,10 @@ private:
 			next = nullptr;
 		}
 	};
+
+	Node** table;
+	int capacity;
+	int count;
 
 	int hashFunc(const K& key, int cap) const 
 	{

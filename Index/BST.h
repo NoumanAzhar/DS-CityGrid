@@ -6,8 +6,6 @@ class BST
 {
 private:
 
-	Node* root;
-	int count;
 
 	struct Node
 	{
@@ -23,6 +21,9 @@ private:
 			right = nullptr;
 		}
 	};
+
+	Node* root;
+	int count;
 
 	Node* insert(Node* n, const K& key, const V& value, bool& inserted)
 	{
