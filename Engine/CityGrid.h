@@ -9,8 +9,6 @@
 #include "MaxHeap.h"
 using namespace std;
 
-// Section 8 / 7.7: CityGrid does all parsing, validation and printing, and keeps the four
-// structures synchronized (AVL: junctions, BST: owns incidents, hash table + heap: same Incident*).
 class CityGrid
 {
 private:
