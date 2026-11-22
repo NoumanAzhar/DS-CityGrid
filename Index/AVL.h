@@ -5,8 +5,6 @@ template <typename K , typename V>
 class AVL
 {
 
-    Node* root;
-    int count;
 
     struct Node
     {
@@ -23,6 +21,9 @@ class AVL
             left = right = NULL;
         }
     };
+
+    Node* root;
+    int count;
 
     void inOrder(Node* r , void ( *visit )( V )) const
     {
