@@ -1,0 +1,42 @@
+LOAD junctions.txt: 1 accepted, 0 rejected
+LOAD incidents.txt: 2 accepted, 0 rejected
+> INC_FIND 112
+INCIDENT 112 junction=1 category=FIRE severity=1 time=1 status=REPORTED
+> INC_CLOSE 101
+INCIDENT CLOSED 101
+> INC_FIND 112
+INCIDENT 112 junction=1 category=FIRE severity=1 time=1 status=REPORTED
+> INC_FIND 101
+ERROR line 4: incident 101 not found
+> INC_REPORT 101 1 CRIME 2 7
+INCIDENT REPORTED 101
+> INC_FIND 101
+INCIDENT 101 junction=1 category=CRIME severity=2 time=7 status=REPORTED
+> HASH_STATS
+HASH capacity=11 size=2
+> INC_REPORT 1 1 FIRE 1 1
+INCIDENT REPORTED 1
+> INC_REPORT 2 1 FIRE 1 1
+INCIDENT REPORTED 2
+> INC_REPORT 3 1 FIRE 1 1
+INCIDENT REPORTED 3
+> INC_REPORT 4 1 FIRE 1 1
+INCIDENT REPORTED 4
+> INC_REPORT 5 1 FIRE 1 1
+INCIDENT REPORTED 5
+> INC_REPORT 6 1 FIRE 1 1
+INCIDENT REPORTED 6
+> HASH_STATS
+HASH capacity=11 size=8
+> INC_REPORT 7 1 FIRE 1 1
+INCIDENT REPORTED 7
+> HASH_STATS
+HASH capacity=23 size=9
+> INC_FIND 112
+INCIDENT 112 junction=1 category=FIRE severity=1 time=1 status=REPORTED
+> INC_FIND 6
+INCIDENT 6 junction=1 category=FIRE severity=1 time=1 status=REPORTED
+> INC_CLOSE 6
+INCIDENT CLOSED 6
+> HASH_STATS
+HASH capacity=23 size=8

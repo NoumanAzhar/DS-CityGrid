@@ -1,0 +1,45 @@
+LOAD junctions.txt: 1 accepted, 0 rejected
+LOAD incidents.txt: 1 accepted, 0 rejected
+> BOGUS 1
+ERROR line 1: unknown command BOGUS
+> city_find 1
+ERROR line 2: unknown command city_find
+> CITY_FIND
+ERROR line 3: wrong argument count
+> CITY_FIND 1 2
+ERROR line 4: wrong argument count
+> CITY_FIND 1x
+ERROR line 5: invalid junction ID
+> CITY_FIND 2
+ERROR line 6: junction 2 not found
+> CITY_ADD 0 N PLAIN
+ERROR line 7: invalid junction ID
+> CITY_ADD 3 a|b PLAIN
+ERROR line 8: invalid name
+> CITY_ADD 3 N plain
+ERROR line 9: invalid type
+> CITY_ADD 1 N PLAIN
+ERROR line 10: duplicate junction ID
+> CITY_ADD 3 N PLAIN
+JUNCTION ADDED 3
+> INC_FIND abc
+ERROR line 12: invalid incident ID
+> INC_FIND 9
+ERROR line 13: incident 9 not found
+> INC_CLOSE 9
+ERROR line 14: incident 9 not found
+> REQUEST 9
+ERROR line 15: incident 9 not found
+> REQUEST 5
+INCIDENT PENDING 5
+> REQUEST 5
+ERROR line 17: incident 5 is already PENDING
+> CITY_LIST extra
+ERROR line 18: wrong argument count
+> HASH_STATS
+HASH capacity=11 size=1
+> INC_LIST
+INCIDENTS 1
+INCIDENT 5 junction=1 category=FIRE severity=2 time=3 status=PENDING
+> CITY_FIND   	 3
+JUNCTION 3 N PLAIN
