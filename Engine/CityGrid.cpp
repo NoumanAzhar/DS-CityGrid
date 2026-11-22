@@ -2,8 +2,7 @@
 #include <cctype>
 #include "CityGrid.h"
 
-// Section 3.2: spaces and tabs are trimmed from the ends of fields and script lines.
-static string trim(const string& s)
+static string trim(const string& s)  // space + tab trim
 {
 	int b = 0;
 	int e = (int)s.size();
@@ -14,16 +13,13 @@ static string trim(const string& s)
 	return s.substr(b, e - b);
 }
 
-// Section 3.2: a trailing carriage return (Windows files) is removed before anything else.
-static void stripCR(string& line)
+static void stripCR(string& line)  // trailing carriage remove
 {
 	if (!line.empty() && line[line.size() - 1] == '\r')
 		line.erase(line.size() - 1);
 }
 
-// Section 3.2: an integer field is valid only if it is 1 to 9 decimal digits (no signs, no other characters).
-// The value must also lie in [lo, hi] (Section 3.3 / 3.4).
-static bool parseInt(const string& s, int lo, int hi, int& out)
+static bool parseInt(const string& s, int lo, int hi, int& out)  // integer fields check
 {
 	if (s.empty() || s.size() > 9)
 		return false;
@@ -40,20 +36,17 @@ static bool parseInt(const string& s, int lo, int hi, int& out)
 	return true;
 }
 
-// Section 3.3: type is exactly one of HOSPITAL, FIRE, POLICE, DEPOT, PLAIN (case-sensitive).
-static bool validType(const string& s)
+static bool validType(const string& s)   // type check
 {
 	return s == "HOSPITAL" || s == "FIRE" || s == "POLICE" || s == "DEPOT" || s == "PLAIN";
 }
 
-// Section 3.4: category is exactly one of MEDICAL, FIRE, CRIME (case-sensitive).
-static bool validCategory(const string& s)
+static bool validCategory(const string& s)    // category check
 {
 	return s == "MEDICAL" || s == "FIRE" || s == "CRIME";
 }
 
-// Section 3.3 / 3.4: split a data line on '|'. Returns the real field count; only the first maxF fields are stored.
-static int splitFields(const string& line, string f[], int maxF)
+static int splitFields(const string& line, string f[], int maxF)  // split fields + check for invalid no of fields
 {
 	int count = 0;
 	string cur = "";
@@ -75,32 +68,27 @@ static int splitFields(const string& line, string f[], int maxF)
 	return count;
 }
 
-// Section 5: standard output line "JUNCTION <id> <name> <type>". Used as a visitor for CITY_LIST.
 static void printJunction(Junction j)
 {
 	cout << "JUNCTION " << j.id << " " << j.name << " " << j.type << endl;
 }
 
-// Section 5: CITY_PREORDER prints only IDs after "JUNCTION PREORDER".
 static void printJunctionId(Junction j)
 {
 	cout << " " << j.id;
 }
 
-// Section 5: standard output line "INCIDENT <id> junction=.. category=.. severity=.. time=.. status=..".
 static void printIncident(Incident* i)
 {
 	cout << "INCIDENT " << i->id << " junction=" << i->junctionId << " category=" << i->category
 		<< " severity=" << i->severity << " time=" << i->timestamp << " status=" << i->status << endl;
 }
 
-// Section 5: INC_PREORDER prints only IDs after "INCIDENT PREORDER".
 static void printIncidentId(Incident* i)
 {
 	cout << " " << i->id;
 }
 
-// Section 5 / 6: number of arguments each command takes, or -1 for an unknown command.
 static int expectedArgs(const string& cmd)
 {
 	if (cmd == "CITY_ADD" || cmd == "INC_REPORT")
@@ -113,27 +101,21 @@ static int expectedArgs(const string& cmd)
 	return -1;
 }
 
-// Section 7.5: the heap needs the priority comparator from core/.
-CityGrid::CityGrid() : heap(higherPriority) {}
+CityGrid::CityGrid() : heap(higherPriority) {} // constructor initializes the heap with the comparison function.
 
-// Section 4 / 5 INC_REPORT: one Incident object allocated with new, owned by the BST,
-// the hash table stores the same pointer. Status starts as REPORTED.
-void CityGrid::addIncident(int id, int junctionId, const string& category, int severity, int timestamp)
+void CityGrid::addIncident(int id , int junctionId , const string& category , int severity , int timestamp) // incident creation and insertion into BST(owns) and hash table(has pointer)
 {
 	Incident* inc = new Incident(id, junctionId, category, severity, timestamp);
 	incidents.insert(id, inc);
 	hash.insert(id, inc);
 }
 
-// Section 6: "ERROR line <n>: <reason>". Nothing is changed and the script continues.
-void CityGrid::error(int lineNo, const string& reason) const
+void CityGrid::error(int lineNo , const string& reason) const // error message print
 {
 	cout << "ERROR line " << lineNo << ": " << reason << endl;
 }
 
-// Section 3.3 / 3.5: load junctions. Blank lines skipped (line numbers still count them).
-// Validation order: field count, ID, name, type, duplicate. Print ERROR per rejected line and a LOAD summary.
-void CityGrid::loadJunctions(istream& in, const string& fileName)
+void CityGrid::loadJunctions(istream& in, const string& fileName)  // (Jucntions) count blank lines aswell, check errors and LOAD summary
 {
 	string line;
 	int lineNo = 0;
@@ -179,9 +161,7 @@ void CityGrid::loadJunctions(istream& in, const string& fileName)
 	cout << "LOAD " << fileName << ": " << accepted << " accepted, " << rejected << " rejected" << endl;
 }
 
-// Section 3.4 / 3.5: load incidents. Validation order: field count, incident ID, junction ID, category,
-// severity, timestamp, duplicate incident ID, junction exists. Every loaded incident is REPORTED.
-void CityGrid::loadIncidents(istream& in, const string& fileName)
+void CityGrid::loadIncidents(istream& in , const string& fileName)  // (Incidents) count blank lines aswell, check errors and LOAD summary
 {
 	string line;
 	int lineNo = 0;
@@ -240,9 +220,7 @@ void CityGrid::loadIncidents(istream& in, const string& fileName)
 	cout << "LOAD " << fileName << ": " << accepted << " accepted, " << rejected << " rejected" << endl;
 }
 
-// Section 3.6: skip blank lines and comment lines (first non-blank char is #) silently;
-// for every command print "> " + trimmed line, then run it. Line numbers count every physical line.
-void CityGrid::runScript(istream& in)
+void CityGrid::runScript(istream& in)  // run scripts, print output after >
 {
 	string line;
 	int lineNo = 0;
@@ -258,9 +236,7 @@ void CityGrid::runScript(istream& in)
 	}
 }
 
-// Section 6: checks in order: known command, argument count, then command-specific checks.
-// The program never stops because of a bad command.
-void CityGrid::execute(const string& line, int lineNo)
+void CityGrid::execute(const string& line , int lineNo)  // execute the commands (called by runscript)
 {
 	istringstream iss(line);
 	string t[8];
@@ -333,9 +309,7 @@ void CityGrid::execute(const string& line, int lineNo)
 		cout << "HASH capacity=" << hash.getCapacity() << " size=" << hash.size() << endl;
 }
 
-// Section 5 CITY_ADD / Section 6: invalid junction ID, invalid name (contains |), invalid type,
-// then duplicate junction ID. Section 7.6: O(log n).
-void CityGrid::cityAdd(string t[], int lineNo)
+void CityGrid::cityAdd(string t[], int lineNo) // Junction add with checks
 {
 	int id = 0;
 	if (!parseInt(t[1], 1, 999999999, id))
@@ -353,8 +327,7 @@ void CityGrid::cityAdd(string t[], int lineNo)
 	}
 }
 
-// Section 5 CITY_FIND / Section 6: invalid junction ID, then junction <id> not found. Section 7.6: O(log n).
-void CityGrid::cityFind(string t[], int lineNo)
+void CityGrid::cityFind(string t [] , int lineNo)  // Junction find with checks
 {
 	int id = 0;
 	if (!parseInt(t[1], 1, 999999999, id))
@@ -373,10 +346,7 @@ void CityGrid::cityFind(string t[], int lineNo)
 	printJunction(*j);
 }
 
-// Section 5 INC_REPORT / Section 6: argument checks left to right (incident ID, junction ID, category, severity,
-// timestamp), then duplicate incident ID (hash), then junction <id> not found (AVL).
-// Section 7.6: O(h + log n) + O(1) average.
-void CityGrid::incReport(string t[], int lineNo)
+void CityGrid::incReport(string t [] , int lineNo) // Incident report with checks
 {
 	int id = 0;
 	int jid = 0;
@@ -408,9 +378,7 @@ void CityGrid::incReport(string t[], int lineNo)
 	}
 }
 
-// Section 5 INC_FIND / Section 6: must use the hash table. Invalid incident ID, then incident <id> not found.
-// Section 7.6: O(1) average.
-void CityGrid::incFind(string t[], int lineNo)
+void CityGrid::incFind(string t [] , int lineNo) // Incident find with checks
 {
 	int id = 0;
 	Incident* inc = nullptr;
@@ -429,10 +397,7 @@ void CityGrid::incFind(string t[], int lineNo)
 	printIncident(inc);
 }
 
-// Section 4 / 5 INC_CLOSE: if PENDING remove it from the heap first, then from the hash table, then from the BST
-// (which frees the object). After closing, the ID behaves like one that never existed.
-// Section 7.6: O(n) heap search + O(log n) + O(h) + O(1) average.
-void CityGrid::incClose(string t[], int lineNo)
+void CityGrid::incClose(string t[], int lineNo) // (pending) remove heap, hash then bst 
 {
 	int id = 0;
 	Incident* inc = nullptr;
@@ -455,9 +420,7 @@ void CityGrid::incClose(string t[], int lineNo)
 	cout << "INCIDENT CLOSED " << id << endl;
 }
 
-// Section 5 REQUEST / Section 6: invalid incident ID, incident <id> not found, then incident <id> is already PENDING.
-// Changes REPORTED to PENDING and inserts into the heap. Section 7.6: O(1) average lookup + O(log n) insert.
-void CityGrid::request(string t[], int lineNo)
+void CityGrid::request(string t[], int lineNo) // changes from rep to pend + checks
 {
 	int id = 0;
 	Incident* inc = nullptr;
@@ -485,9 +448,7 @@ void CityGrid::request(string t[], int lineNo)
 	cout << "INCIDENT PENDING " << id << endl;
 }
 
-// Section 5 PRIORITY_NEXT: show the top incident without removing it; "NO PENDING INCIDENTS" if empty (not an error).
-// Section 7.6: O(1).
-void CityGrid::priorityNext()
+void CityGrid::priorityNext() // peek max from the heap
 {
 	Incident* inc = nullptr;
 	if (!heap.peek(inc))
@@ -496,9 +457,7 @@ void CityGrid::priorityNext()
 		printIncident(inc);
 }
 
-// Section 5 PRIORITY_SERVE: extract-max from the heap, then close it (hash delete, BST delete + free).
-// "NO PENDING INCIDENTS" if empty. Section 7.6: O(log n) + O(h) + O(1) average.
-void CityGrid::priorityServe()
+void CityGrid::priorityServe()  // serve the highest priority incident, remove it from the heap, hash and BST, and print the message
 {
 	Incident* inc = nullptr;
 	if (!heap.extractMax(inc))

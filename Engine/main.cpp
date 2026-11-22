@@ -3,11 +3,7 @@
 #include "CityGrid.h"
 using namespace std;
 
-// Section 3.1: citygrid <junctions file> <incidents file> <script file>.
-// Wrong argument count: print USAGE and exit 1. Files are opened in order junctions, incidents, script;
-// if one cannot be opened print "FATAL: cannot open <file>" and exit 1.
-// Processing order: load junctions, load incidents, run script, free memory, exit 0.
-// Section 7.7: parsing is in the engine, not here; all output goes to std::cout.
+
 int main(int argc , char* argv [])
 {
 	if ( argc != 4 )
