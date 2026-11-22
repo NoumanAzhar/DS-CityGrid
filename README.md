@@ -6,15 +6,23 @@ Nouman Azhar
 
 ## Build command
 
-For g++: 
-	g++ -std=c++17 -Wall -ICore -IIndex -IEngine Engine/*.cpp -o citygrid
+For g++:
+
+```
+g++ -std=c++17 -Wall -ICore -IIndex -IEngine Engine/*.cpp -o citygrid
+```
 
 For MSVC:
-	cl /EHsc /std:c++17 /ICore /IIndex /IEngine Engine\*.cpp /Fe:citygrid.exe
+
+```
+cl /EHsc /std:c++17 /ICore /IIndex /IEngine Engine\*.cpp /Fe:citygrid.exe
+```
 
 Run:
-	citygrid <junctions file> <incidents file> <script file>
 
+```
+citygrid <junctions file> <incidents file> <script file>
+```
 
 ## Project structure
 
