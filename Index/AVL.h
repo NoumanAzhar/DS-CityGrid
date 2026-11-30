@@ -5,7 +5,6 @@ template <typename K , typename V>
 class AVL
 {
 
-
     struct Node
     {
         K key;
