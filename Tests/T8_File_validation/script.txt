@@ -1,5 +1,0 @@
-# only a comment
-
-   
-INC_LIST
-  CITY_LIST  

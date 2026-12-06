@@ -1,0 +1,3 @@
+10|Alpha|PLAIN
+20|Beta|HOSPITAL
+30|Gamma|FIRE

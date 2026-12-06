@@ -1,0 +1,55 @@
+LOAD junctions.txt: 3 accepted, 0 rejected
+LOAD incidents.txt: 0 accepted, 0 rejected
+LOAD roads.txt: 1 accepted, 0 rejected
+> CITY_ADD 5 Delta POLICE
+JUNCTION ADDED 5
+> CITY_ADD 25 Echo DEPOT
+JUNCTION ADDED 25
+> ROAD_ADD 5 25
+ROAD ADDED 5 25
+> ROAD_ADD 25 10
+ROAD ADDED 25 10
+> ROAD_ADD 5 10
+ROAD ADDED 5 10
+> ROAD_LIST 10
+ROADS 10: 5 25 30
+> ROAD_LIST 5
+ROADS 5: 10 25
+> ROAD_ADD 10 5
+ERROR line 8: duplicate road
+> ROAD_ADD 5 5
+ERROR line 9: same junction
+> ROAD_ADD 5 99
+ERROR line 10: junction 99 not found
+> ROAD_ADD 99 5
+ERROR line 11: junction 99 not found
+> ROAD_ADD 5
+ERROR line 12: wrong argument count
+> ROAD_ADD x 5
+ERROR line 13: invalid junction ID
+> ROAD_ADD 5 y
+ERROR line 14: invalid junction ID
+> ROAD_ADD 0 5
+ERROR line 15: invalid junction ID
+> ROAD_REMOVE 30 10
+ROAD REMOVED 30 10
+> ROAD_REMOVE 30 10
+ERROR line 17: road 30 10 not found
+> ROAD_REMOVE 5 20
+ERROR line 18: road 5 20 not found
+> ROAD_REMOVE 20 99
+ERROR line 19: junction 99 not found
+> ROAD_REMOVE 7 7
+ERROR line 20: same junction
+> ROAD_LIST 20
+ROADS 20: NONE
+> ROAD_LIST 99
+ERROR line 22: junction 99 not found
+> ROAD_LIST abc
+ERROR line 23: invalid junction ID
+> ROAD_LIST
+ERROR line 24: wrong argument count
+> GRAPH_STATS
+GRAPH vertices=5 roads=3
+> FLY 1 2
+ERROR line 26: unknown command FLY

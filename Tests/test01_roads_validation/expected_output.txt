@@ -1,0 +1,19 @@
+LOAD junctions.txt: 8 accepted, 0 rejected
+LOAD incidents.txt: 0 accepted, 0 rejected
+ERROR roads.txt:4: wrong field count
+ERROR roads.txt:5: invalid junction ID
+ERROR roads.txt:6: invalid junction ID
+ERROR roads.txt:7: same junction
+ERROR roads.txt:8: junction 9 not found
+ERROR roads.txt:9: junction 9 not found
+ERROR roads.txt:10: duplicate road
+ERROR roads.txt:11: duplicate road
+ERROR roads.txt:13: invalid junction ID
+ERROR roads.txt:14: invalid junction ID
+LOAD roads.txt: 3 accepted, 10 rejected
+> GRAPH_STATS
+GRAPH vertices=8 roads=3
+> ROAD_LIST 2
+ROADS 2: 1 3
+> ROAD_LIST 7
+ROADS 7: 8

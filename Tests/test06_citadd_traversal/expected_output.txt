@@ -1,0 +1,31 @@
+LOAD junctions.txt: 2 accepted, 0 rejected
+LOAD incidents.txt: 0 accepted, 0 rejected
+LOAD roads.txt: 0 accepted, 0 rejected
+> CITY_ADD 9 Nine PLAIN
+JUNCTION ADDED 9
+> CITY_ADD 5 Five PLAIN
+JUNCTION ADDED 5
+> CITY_ADD 7 Seven PLAIN
+JUNCTION ADDED 7
+> BFS 7
+BFS 7: 7
+> DFS 9
+DFS 9: 9
+> ROAD_ADD 9 5
+ROAD ADDED 9 5
+> ROAD_ADD 9 7
+ROAD ADDED 9 7
+> ROAD_ADD 5 1
+ROAD ADDED 5 1
+> ROAD_ADD 7 2
+ROAD ADDED 7 2
+> ROAD_ADD 1 2
+ROAD ADDED 1 2
+> BFS 9
+BFS 9: 9 5 7 1 2
+> DFS 9
+DFS 9: 9 5 1 2 7
+> ROAD_LIST 9
+ROADS 9: 5 7
+> GRAPH_STATS
+GRAPH vertices=5 roads=5

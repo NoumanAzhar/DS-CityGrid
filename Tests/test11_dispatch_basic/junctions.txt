@@ -1,0 +1,5 @@
+1|A|PLAIN
+2|Hosp|HOSPITAL
+3|Police|POLICE
+4|Fire|FIRE
+5|Far|PLAIN

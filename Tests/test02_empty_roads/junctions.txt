@@ -1,0 +1,8 @@
+1|CentralSquare|PLAIN
+2|CityHospital|HOSPITAL
+3|NorthFireHall|FIRE
+4|EastPolice|POLICE
+5|RiverDepot|DEPOT
+6|LakeView|PLAIN
+7|OldTown|PLAIN
+8|SouthClinic|HOSPITAL

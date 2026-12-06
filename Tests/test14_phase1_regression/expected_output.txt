@@ -1,0 +1,82 @@
+ERROR junctions.txt:4: duplicate junction ID
+ERROR junctions.txt:5: invalid junction ID
+ERROR junctions.txt:6: empty name
+ERROR junctions.txt:7: invalid type
+ERROR junctions.txt:8: wrong field count
+LOAD junctions.txt: 3 accepted, 5 rejected
+ERROR incidents.txt:3: duplicate incident ID
+ERROR incidents.txt:4: junction 99 not found
+ERROR incidents.txt:5: invalid category
+ERROR incidents.txt:6: invalid severity
+ERROR incidents.txt:7: invalid timestamp
+LOAD incidents.txt: 2 accepted, 5 rejected
+LOAD roads.txt: 2 accepted, 0 rejected
+> CITY_LIST
+JUNCTIONS 3
+JUNCTION 10 Alpha PLAIN
+JUNCTION 20 Beta HOSPITAL
+JUNCTION 30 Gamma FIRE
+> CITY_PREORDER
+JUNCTION PREORDER 20 10 30
+> CITY_FIND 20
+JUNCTION 20 Beta HOSPITAL
+> CITY_FIND 25
+ERROR line 5: junction 25 not found
+> CITY_ADD 25 Eta|Bad PLAIN
+ERROR line 6: invalid name
+> CITY_ADD 25 Eta HOSPITAL
+JUNCTION ADDED 25
+> CITY_ADD 25 Eta2 HOSPITAL
+ERROR line 8: duplicate junction ID
+> CITY_ADD 0 Zero PLAIN
+ERROR line 9: invalid junction ID
+> INC_LIST
+INCIDENTS 2
+INCIDENT 1 junction=10 category=FIRE severity=3 time=100 status=REPORTED
+INCIDENT 2 junction=20 category=MEDICAL severity=5 time=50 status=REPORTED
+> INC_PREORDER
+INCIDENT PREORDER 1 2
+> INC_REPORT 7 25 CRIME 4 70
+INCIDENT REPORTED 7
+> INC_REPORT 7 25 CRIME 4 70
+ERROR line 13: duplicate incident ID
+> INC_REPORT 8 77 CRIME 4 70
+ERROR line 14: junction 77 not found
+> INC_FIND 7
+INCIDENT 7 junction=25 category=CRIME severity=4 time=70 status=REPORTED
+> INC_FIND 99
+ERROR line 16: incident 99 not found
+> REQUEST 1
+INCIDENT PENDING 1
+> REQUEST 2
+INCIDENT PENDING 2
+> REQUEST 7
+INCIDENT PENDING 7
+> REQUEST 7
+ERROR line 20: incident 7 is already PENDING
+> PRIORITY_COUNT
+PENDING 3
+> PRIORITY_NEXT
+INCIDENT 2 junction=20 category=MEDICAL severity=5 time=50 status=PENDING
+> PRIORITY_SERVE
+INCIDENT SERVED 2
+> PRIORITY_SERVE
+INCIDENT SERVED 7
+> INC_CLOSE 1
+INCIDENT CLOSED 1
+> INC_CLOSE 1
+ERROR line 26: incident 1 not found
+> PRIORITY_NEXT
+NO PENDING INCIDENTS
+> PRIORITY_SERVE
+NO PENDING INCIDENTS
+> PRIORITY_SERVE
+NO PENDING INCIDENTS
+> HASH_STATS
+HASH capacity=11 size=0
+> CITY_LIST
+JUNCTIONS 4
+JUNCTION 10 Alpha PLAIN
+JUNCTION 20 Beta HOSPITAL
+JUNCTION 25 Eta HOSPITAL
+JUNCTION 30 Gamma FIRE

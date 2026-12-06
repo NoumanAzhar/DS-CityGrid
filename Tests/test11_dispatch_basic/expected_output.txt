@@ -1,0 +1,37 @@
+LOAD junctions.txt: 5 accepted, 0 rejected
+LOAD incidents.txt: 3 accepted, 0 rejected
+LOAD roads.txt: 2 accepted, 0 rejected
+> DISPATCH_NEXT
+NO PENDING INCIDENTS
+> REQUEST 201
+INCIDENT PENDING 201
+> REQUEST 202
+INCIDENT PENDING 202
+> REQUEST 203
+INCIDENT PENDING 203
+> DISPATCH_NEXT
+DISPATCHED 202 unit=3 hops=0 route: 3
+> INC_FIND 202
+ERROR line 6: incident 202 not found
+> DISPATCH_NEXT
+DISPATCHED 201 unit=2 hops=1 route: 1 2
+> DISPATCH_NEXT
+NO UNIT 203 FIRE
+> PRIORITY_COUNT
+PENDING 1
+> PRIORITY_NEXT
+INCIDENT 203 junction=5 category=FIRE severity=2 time=30 status=PENDING
+> ROAD_ADD 5 4
+ROAD ADDED 5 4
+> DISPATCH_NEXT
+DISPATCHED 203 unit=4 hops=1 route: 5 4
+> DISPATCH_NEXT
+NO PENDING INCIDENTS
+> PRIORITY_COUNT
+PENDING 0
+> INC_LIST
+INCIDENTS 0
+> INC_FIND 203
+ERROR line 16: incident 203 not found
+> DISPATCH_NEXT now
+ERROR line 17: wrong argument count

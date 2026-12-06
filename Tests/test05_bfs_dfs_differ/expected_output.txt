@@ -1,0 +1,23 @@
+LOAD junctions.txt: 8 accepted, 0 rejected
+LOAD incidents.txt: 0 accepted, 0 rejected
+LOAD roads.txt: 6 accepted, 0 rejected
+> BFS 1
+BFS 1: 1 2 3 4 5 6 7
+> DFS 1
+DFS 1: 1 2 4 5 3 6 7
+> BFS 4
+BFS 4: 4 2 1 5 3 6 7
+> DFS 4
+DFS 4: 4 2 1 3 6 7 5
+> BFS 8
+BFS 8: 8
+> DFS 8
+DFS 8: 8
+> BFS 99
+ERROR line 7: junction 99 not found
+> DFS abc
+ERROR line 8: invalid junction ID
+> BFS 1 2
+ERROR line 9: wrong argument count
+> DFS
+ERROR line 10: wrong argument count

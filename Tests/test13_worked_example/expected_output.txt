@@ -1,0 +1,66 @@
+LOAD junctions.txt: 8 accepted, 0 rejected
+LOAD incidents.txt: 4 accepted, 0 rejected
+ERROR roads.txt:9: same junction
+ERROR roads.txt:10: duplicate road
+ERROR roads.txt:11: junction 9 not found
+ERROR roads.txt:12: wrong field count
+LOAD roads.txt: 8 accepted, 4 rejected
+> GRAPH_STATS
+GRAPH vertices=8 roads=8
+> ROAD_LIST 1
+ROADS 1: 2 3 5
+> BFS 1
+BFS 1: 1 2 3 5 4
+> DFS 1
+DFS 1: 1 2 3 4 5
+> ROUTE 1 4
+ROUTE 1 4 hops=2: 1 2 4
+> ROUTE 5 3
+ROUTE 5 3 hops=2: 5 1 3
+> ROUTE 1 7
+ROUTE 1 7: UNREACHABLE
+> WITHIN 5 1
+WITHIN 5 1: 1 4
+> WITHIN 5 2
+WITHIN 5 2: 1 2 3 4
+> COMPONENTS
+COMPONENTS 3
+COMPONENT 1 2 3 4 5
+COMPONENT 6
+COMPONENT 7 8
+> CYCLE
+CYCLE YES
+> NEAREST 5 HOSPITAL
+NEAREST 5 HOSPITAL: 2 hops=2
+> REQUEST 101
+INCIDENT PENDING 101
+> REQUEST 102
+INCIDENT PENDING 102
+> REQUEST 103
+INCIDENT PENDING 103
+> DISPATCH_NEXT
+DISPATCHED 102 unit=3 hops=1 route: 1 3
+> DISPATCH_NEXT
+DISPATCHED 101 unit=2 hops=2 route: 5 1 2
+> DISPATCH_NEXT
+NO UNIT 103 POLICE
+> PRIORITY_COUNT
+PENDING 1
+> ROAD_ADD 5 7
+ROAD ADDED 5 7
+> DISPATCH_NEXT
+DISPATCHED 103 unit=4 hops=2 route: 7 5 4
+> ROAD_REMOVE 1 3
+ROAD REMOVED 1 3
+> ROUTE 1 3
+ROUTE 1 3 hops=2: 1 2 3
+> ROAD_REMOVE 3 1
+ERROR line 25: road 3 1 not found
+> ROAD_ADD 2 2
+ERROR line 26: same junction
+> WITHIN 1 -2
+ERROR line 27: invalid hop count
+> BFS 9
+ERROR line 28: junction 9 not found
+> GRAPH_STATS
+GRAPH vertices=8 roads=8

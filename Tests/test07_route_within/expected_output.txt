@@ -1,0 +1,51 @@
+LOAD junctions.txt: 7 accepted, 0 rejected
+LOAD incidents.txt: 0 accepted, 0 rejected
+LOAD roads.txt: 6 accepted, 0 rejected
+> ROUTE 1 4
+ROUTE 1 4 hops=2: 1 2 4
+> ROUTE 4 1
+ROUTE 4 1 hops=2: 4 2 1
+> ROUTE 1 6
+ROUTE 1 6 hops=4: 1 2 4 5 6
+> ROUTE 1 1
+ROUTE 1 1 hops=0: 1
+> ROUTE 7 7
+ROUTE 7 7 hops=0: 7
+> ROUTE 1 7
+ROUTE 1 7: UNREACHABLE
+> ROUTE 7 1
+ROUTE 7 1: UNREACHABLE
+> WITHIN 1 0
+WITHIN 1 0: NONE
+> WITHIN 1 1
+WITHIN 1 1: 2 3
+> WITHIN 1 2
+WITHIN 1 2: 2 3 4
+> WITHIN 1 000002
+WITHIN 1 2: 2 3 4
+> WITHIN 1 100
+WITHIN 1 100: 2 3 4 5 6
+> WITHIN 7 5
+WITHIN 7 5: NONE
+> WITHIN 4 1
+WITHIN 4 1: 2 3 5
+> ROUTE 1 99
+ERROR line 15: junction 99 not found
+> ROUTE 99 1
+ERROR line 16: junction 99 not found
+> ROUTE 1 x
+ERROR line 17: invalid junction ID
+> ROUTE y 1
+ERROR line 18: invalid junction ID
+> ROUTE 1
+ERROR line 19: wrong argument count
+> WITHIN 1 abc
+ERROR line 20: invalid hop count
+> WITHIN 99 abc
+ERROR line 21: invalid hop count
+> WITHIN 99 2
+ERROR line 22: junction 99 not found
+> WITHIN 1 1000000000
+ERROR line 23: invalid hop count
+> WITHIN x 1
+ERROR line 24: invalid junction ID

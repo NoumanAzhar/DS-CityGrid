@@ -1,0 +1,10 @@
+BFS 1
+DFS 1
+BFS 4
+DFS 4
+BFS 8
+DFS 8
+BFS 99
+DFS abc
+BFS 1 2
+DFS

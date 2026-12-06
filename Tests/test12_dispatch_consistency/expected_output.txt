@@ -1,0 +1,46 @@
+LOAD junctions.txt: 6 accepted, 0 rejected
+LOAD incidents.txt: 5 accepted, 0 rejected
+LOAD roads.txt: 5 accepted, 0 rejected
+> REQUEST 301
+INCIDENT PENDING 301
+> REQUEST 302
+INCIDENT PENDING 302
+> REQUEST 303
+INCIDENT PENDING 303
+> REQUEST 305
+INCIDENT PENDING 305
+> PRIORITY_COUNT
+PENDING 4
+> HASH_STATS
+HASH capacity=11 size=5
+> DISPATCH_NEXT
+DISPATCHED 303 unit=6 hops=3 route: 3 4 5 6
+> INC_PREORDER
+INCIDENT PREORDER 301 302 304 305
+> INC_CLOSE 305
+INCIDENT CLOSED 305
+> PRIORITY_COUNT
+PENDING 2
+> DISPATCH_NEXT
+DISPATCHED 302 unit=5 hops=3 route: 2 3 4 5
+> INC_LIST
+INCIDENTS 2
+INCIDENT 301 junction=1 category=FIRE severity=4 time=5 status=PENDING
+INCIDENT 304 junction=1 category=MEDICAL severity=1 time=1 status=REPORTED
+> DISPATCH_NEXT
+DISPATCHED 301 unit=4 hops=3 route: 1 2 3 4
+> DISPATCH_NEXT
+NO PENDING INCIDENTS
+> PRIORITY_COUNT
+PENDING 0
+> HASH_STATS
+HASH capacity=11 size=1
+> INC_LIST
+INCIDENTS 1
+INCIDENT 304 junction=1 category=MEDICAL severity=1 time=1 status=REPORTED
+> INC_FIND 304
+INCIDENT 304 junction=1 category=MEDICAL severity=1 time=1 status=REPORTED
+> INC_FIND 303
+ERROR line 19: incident 303 not found
+> INC_FIND 302
+ERROR line 20: incident 302 not found

@@ -1,0 +1,8 @@
+30|Gamma|FIRE
+10|Alpha|PLAIN
+20|Beta|HOSPITAL
+10|Dup|PLAIN
+x|Bad|PLAIN
+40||PLAIN
+50|Epsilon|BAKERY
+60|Zeta
